@@ -3,6 +3,8 @@
 **Review Queues After Multi-Agent Debate**  
 [Musa Emin Ozdem](https://orcid.org/0009-0002-9130-9101) · ScienceToStartup · Technical report 1.0
 
+**[Try a two-minute decision](https://sciencetostartup.com/research/tools/participate/queues/)** Who is still waiting? This voluntary exercise uses a fictional case. Adults may try it once and keep their answer private.
+
 [Paper](paper/paper.pdf) · [Study and interactive comparison](https://sciencetostartup.com/research/multi-agent-calibration/) · [DOI](https://doi.org/10.5281/zenodo.25777504) · [Browse the derived tables](https://huggingface.co/datasets/muse26/debate-review-queues)
 
 A reviewer gets 145 Chemistry questions. The agents agreed on each answer, but the prediction sets still included alternatives. Only 120 questions in the subject could still be open. Where did the extra 25 come from?
@@ -69,3 +71,9 @@ Please cite [the report](paper/citation.bib) and the source article. Original so
 **Collaboration.** Maintainers who retain complete shadow debates can test the interval. Open an issue with the subject, final round, number of questions, number still open and the count of final flags that had closed earlier. Omit prompts, personal details, keys and proprietary responses.
 
 [Software license](LICENSE) · [Rights and attribution for other materials](NOTICE.md)
+
+## Source check · 30 December 2026
+
+Across 4,158 questions, the tables imply 1,577 final flags and 1,524 open cases. The minimum overlap with earlier closures is 53 when pooled and 89 when counted by subject. Chemistry contributes 25.
+
+[Original source](https://aclanthology.org/2026.emnlp-main.830.pdf) · [Check the calculation](https://sciencetostartup.com/research/tools/evidence/#multi-agent-calibration) · [Study plan](https://sciencetostartup.com/research/tools/participate/protocol/)
