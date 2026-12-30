@@ -1,0 +1,7 @@
+primary 1577 flags, 89 to 193 resolved
+secondary 987 flags, 88 to 164 resolved
+primary Law 2 check cumulative
+primary Law 3 missing previous
+primary Chemistry 0 check accuracy
+primary Health 2 check cumulative
+primary Health 3 missing previous

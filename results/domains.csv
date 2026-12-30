@@ -1,0 +1,14 @@
+ensemble,domain,n,resolved,unresolved,wrong_flags,correct_flags,flags,no_consensus,empty_ruled_out,closed_min,closed_max,waiting_min,waiting_max,wrong_waiting_min,wrong_waiting_max
+primary,Engineering,485,255,230,73,154,227,27,1,0,24,203,227,49,73
+primary,Law,551,34,517,158,330,488,45,1,0,16,472,488,142,158
+primary,Chemistry,566,446,120,52,93,145,9,1,25,34,111,120,18,52
+primary,Physics,650,567,83,41,48,89,22,1,6,28,61,83,13,41
+primary,Math,676,664,12,4,4,8,10,0,0,8,0,8,0,4
+primary,Economics,422,312,110,31,96,127,10,1,17,27,100,110,4,31
+primary,Health,409,140,269,59,232,291,7,1,22,29,262,269,30,59
+primary,Psychology,399,216,183,62,140,202,8,1,19,27,175,183,35,62
+secondary,Engineering,485,232,253,87,196,283,29,1,30,59,224,253,28,87
+secondary,Law,551,75,476,158,310,468,24,1,0,16,452,468,142,158
+secondary,Chemistry,566,448,118,37,117,154,15,1,36,51,103,118,0,37
+secondary,Physics,650,593,57,40,33,73,13,1,16,29,44,57,11,40
+secondary,Math,676,673,3,6,3,9,2,0,6,9,0,3,0,3

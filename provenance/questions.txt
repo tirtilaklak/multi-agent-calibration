@@ -1,0 +1,10 @@
+When should a multi-agent debate stop if the agents agree?
+What is the difference between conformal coverage and adaptive stopping accuracy?
+Which paper measures wrong consensus in multi-agent debate?
+Does a final-round flag catch mistakes made by agents who stopped early?
+How do I size the human review queue for a multi-agent system?
+Can a multi-agent judge give a confidence score for a different answer than the one released?
+What benchmark tests whether debate changes a correct answer into an error?
+How do I compare two AI review policies when only the totals are published?
+How can I audit which AI decisions need reopening after a handoff?
+What should a manager log to measure calibration in a team of agents?

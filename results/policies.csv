@@ -1,0 +1,17 @@
+ensemble,domain,truth,consensus,conformal,fixed,net,added_min,removed_min,changed_min,changed_max
+primary,Engineering,wrong,83,73,69,4,4,0,4,24
+primary,Engineering,correct,375,154,96,58,58,0,58,250
+primary,Law,wrong,162,158,143,15,15,0,15,23
+primary,Law,correct,344,330,259,71,71,0,71,99
+primary,Chemistry,wrong,63,52,49,3,3,0,3,25
+primary,Chemistry,correct,494,93,52,41,41,0,41,145
+primary,Physics,wrong,58,41,40,1,1,0,1,35
+primary,Physics,correct,570,48,57,-9,0,9,9,105
+primary,Math,wrong,35,4,21,-17,0,17,17,25
+primary,Math,correct,631,4,40,-36,0,36,36,44
+primary,Economics,wrong,50,31,26,5,5,0,5,43
+primary,Economics,correct,362,96,93,3,3,0,3,189
+primary,Health,wrong,67,59,55,4,4,0,4,20
+primary,Health,correct,335,232,179,53,53,0,53,259
+primary,Psychology,wrong,68,62,62,0,0,0,0,12
+primary,Psychology,correct,323,140,145,-5,0,5,5,285

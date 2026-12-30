@@ -1,0 +1,314 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=1.02in,bottom=1in,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,tikz}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.925]{helvet}
+\usepackage{titlesec,caption}
+\definecolor{orange}{HTML}{E85303}
+\definecolor{link}{HTML}{CA4704}
+\definecolor{peach}{HTML}{FFF3E9}
+\definecolor{navy}{HTML}{193A5E}
+\definecolor{blue}{HTML}{3968B7}
+\definecolor{teal}{HTML}{128377}
+\definecolor{ochre}{HTML}{D48827}
+\definecolor{red}{HTML}{C13D51}
+\definecolor{grid}{HTML}{D4DFE8}
+\definecolor{light}{HTML}{EFF4FA}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Who Is Still Waiting? Review Queues After Multi-Agent Debate},
+pdfauthor={Musa Emin Ozdem},pdfsubject={Review Queues After Multi-Agent Debate},
+pdfkeywords={multi-agent debate, calibration, early stopping, review queues, MMLU-Pro}]{hyperref}
+\input{version.tex}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus .2pt minus .2pt}
+\setlength{\emergencystretch}{12pt}
+\setlength{\textfloatsep}{11pt}
+\setlength{\intextsep}{10pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\titleformat{\section}{\sffamily\bfseries\color{orange}\fontsize{12}{14}\selectfont}{\thesection}{.9em}{}
+\titleformat{\subsection}{\sffamily\bfseries\color{orange}\fontsize{10.8}{12.8}\selectfont}{\thesubsection}{.85em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3.5pt}
+\captionsetup{hypcap=false,labelfont={small,sf,bf},font=small,labelsep=space,skip=6pt}
+\renewcommand{\arraystretch}{1.15}
+\newcommand{\topic}[1]{\textsf{\textbf{#1.}}\enspace}
+\newcommand{\lab}[1]{\textsf{\textbf{#1}}}
+\newcommand{\chartfont}{\sffamily\fontsize{8}{9}\selectfont}
+\newcommand{\chartfontb}{\chartfont\bfseries}
+\newcommand{\tinyb}{\sffamily\fontsize{7}{8}\selectfont\bfseries}
+\newcommand{\rep}[2]{\href{https://github.com/tirtilaklak/multi-agent-calibration/blob/v1.0.0/#1}{#2}}
+\newcommand{\id}[1]{\texttt{case#1}}
+\newcommand{\ra}[1]{\renewcommand{\arraystretch}{#1}}
+\newcommand{\footlink}[2]{\href{#1}{\textcolor{link}{\textsf{#2}}}}
+\newcommand{\pstart}{\par\clearpage}
+\newcommand{\figcap}[2]{\par\vspace{4pt}{\small\textsf{\textbf{Figure #1}}\enspace #2\par}}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\vspace*{-27pt}
+{\sffamily\bfseries\large\textcolor{navy}{Science\textcolor{orange}{To}Startup}\hfill
+\small\textcolor{navy}{Multi-Agent Dynamics\enspace\textcolor{orange}{/}\enspace Technical Report 1.0}}\par
+\vspace{.5pt}\hrule height 1.3pt
+\vspace{11pt}
+{\centering\sffamily\bfseries\fontsize{17.4}{20.8}\selectfont
+Who Is Still Waiting?\\[-.6pt]
+\fontsize{14.6}{18}\selectfont Review Queues After Multi-Agent Debate\par}
+\vspace{10pt}\hrule height .65pt
+\vspace{8pt}
+{\centering\sffamily\bfseries\fontsize{11.4}{14}\selectfont
+\href{https://orcid.org/0009-0002-9130-9101}{\textcolor{black}{Musa Emin Ozdem}}\\[4pt]
+\fontsize{9.2}{12}\selectfont ScienceToStartup\quad\textperiodcentered\quad 30 December 2026\par}
+\vspace{7pt}
+\noindent\makebox[\linewidth][c]{\begin{tikzpicture}
+\node[fill=peach,rounded corners=6pt,inner xsep=22pt,inner ysep=11pt]{
+\begin{minipage}{\dimexpr\textwidth-42pt\relax}
+{\centering\sffamily\bfseries\large Abstract\par}
+\vspace{6pt}\input{abstract.txt}\par
+\vspace{8pt}{\footnotesize\sffamily\bfseries
+\footlink{https://doi.org/\reportdoi}{\reportdoi}\hfill
+\footlink{https://github.com/tirtilaklak/multi-agent-calibration}{Code}\qquad
+\footlink{https://huggingface.co/datasets/muse26/debate-review-queues}{Tables}\qquad
+\footlink{https://sciencetostartup.com/research/multi-agent-calibration/}{Interactive review}}
+\end{minipage}};
+\end{tikzpicture}}
+\newcommand{\wang}[2]{\href{https://aclanthology.org/2026.emnlp-main.830.pdf\#page=#1}{#2}}
+\vfill
+\begin{minipage}{\linewidth}
+\textsf{\large\bfseries\color{navy}At least 25 extra names in Chemistry}\par
+\smallskip
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={font=\sffamily\small,inner sep=0pt}]
+\path[use as bounding box] (0,0) rectangle (460,132);
+\node[anchor=west] at (0,111) {Final flags};
+\fill[navy] (126,97) rectangle (435,125);
+\node[white] at (280,111){145 unanimous cases with several answers left};
+\node[anchor=west] at (0,70){Available places};
+\fill[teal] (126,56) rectangle (381.72,84);
+\node[white] at (253,70){120 places at most};
+\fill[orange] (381.72,56) rectangle (435,84);
+\node[white,font=\sffamily\bfseries] at (408,70){25};
+\draw[orange,thick] (408,52)--(408,32)--(386,32);
+\node[anchor=east,text=link,font=\sffamily\bfseries\small] at (379,32){At least this many would already be closed};
+\end{tikzpicture}
+\figcap{1}{All 566 Chemistry questions had the opportunity to reach a single answer. By the last round 446 had done so. Even assigning every remaining question to the review list leaves 25 names to account for. The orange block shows a minimum, without identifying the cases. See \wang{7}{Wang et al., Tables 1 and 3} [1].}
+\end{minipage}
+\vfill
+\small\textsf{\textbf{Reading the result.}} A team can keep talking in a recorded experiment. A service that has already sent an answer needs a way to reopen it. This report asks where those two histories must part company.\normalsize
+
+\pstart
+\section{A question that has already been answered}
+Imagine taking over a review desk. Your colleague hands you a list of 145 Chemistry questions and says the agents agreed on each answer, but their scores left alternatives worth checking. You open the queue. There are only 120 questions left in the whole subject.
+
+Which number would you use to staff the desk?
+
+The two counts come from a real experiment [1]. The desk is hypothetical. Wang and colleagues studied a group of three language models answering multiple-choice questions. The main study used Claude Haiku 4.5, DeepSeek-R1 and Qwen-3 32B. Each agent assigned scores to the options. Between rounds the agents could see a summary of the others' reasoning and scores. A weighted average put the scores on a common scale. The investigators used separate calibration questions to decide which options to retain at each round.
+
+\subsection{Two ways of reading one debate}
+The first reading follows a question in time. At each round, count the options in the prediction set. The first time exactly one option remains, accept it and close the question. If this never happens, keep the question unresolved for the purpose of this comparison. Call this the \emph{first-singleton rule}.
+
+The second reading goes to the end of the recorded debate. Restrict attention to questions where the agents agree unanimously. Flag each such question if the final prediction set still contains more than one option. Agreement describes the agents' choices. Set size describes how much probability the other options retain. The agents can agree and still leave two options above a threshold.
+
+Wang et al.\ explicitly separate these readings. Their Table 3 reports how often the diagnostic flags a wrong final consensus. The authors explain that a question might have resolved earlier [1, 2]. My question is quantitative. Does their published evidence force any overlap with decisions already made? And how much of the review list can still be used without reopening a case?
+
+\subsection{The distinction matters for calibration}
+The probability statement in the original method concerns the right answer belonging to a prediction set at a round specified in advance, under exchangeability. It does not say that 95 percent of answers sent on the first one-label round will be right. It also gives no such promise for the questions the agents agree on. Taking a decision at a time chosen by the scores changes which questions enter the calculation.
+
+A simple example illustrates the practical difficulty. A set contains only B at round one. At round three it contains B and D, and all agents prefer D. A manager using the first rule sent B. A researcher grading the final agreement grades D. Whether the flag would have helped depends on which answer was right and what the manager could still change. No such question is asserted to have occurred.
+
+\vfill
+\topic{Scope}I use the eight subjects of MMLU-Pro [3] in the primary experiment at $\alpha=.05$ and examine the second ensemble separately. I use printed counts and percentages. I have no case histories for the published run.
+
+\pstart
+\section{Recovering the review list}
+The primary debate runs from round 0 through round 3. The rows below join the cumulative singleton rate through round 3 in Table 1 to the final consensus counts and rejection rates in Table 3 [1]. All counts in each row refer to the same subject and inference split.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5.6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{First singleton} & \multicolumn{3}{c}{Final flags} & Already\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Subject & Cases & Reached & Waiting & Wrong & Right & All & closed\\
+\midrule
+Engineering&485&255&230&73&154&227&0--24\\
+Law&551&34&517&158&330&488&0--16\\
+Chemistry&566&446&120&52&93&145&25--34\\
+Physics&650&567&83&41&48&89&6--28\\
+Math&676&664&12&4&4&8&0--8\\
+Economics&422&312&110&31&96&127&17--27\\
+Health&409&140&269&59&232&291&22--29\\
+Psychology&399&216&183&62&140&202&19--27\\
+\midrule
+\textbf{Total}&4,158&2,634&1,524&480&1,097&1,577&\textbf{89--193}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\textsf{\bfseries Table 1}\enspace Wrong and right grade the unanimous final answer. Waiting counts all unresolved questions. The last column counts flagged questions already resolved under the first rule. The upper end uses the set rule in Section 3. \rep{results/domains.csv}{Download the numbers.}\par}
+
+\subsection{One row by hand}
+In Chemistry, the final cumulative rate is 78.8 percent. Of the integers from zero through 566, only 446 gives that percentage to one decimal place. This leaves 120 questions. The second table has 63 wrong agreements and 494 correct ones. Nine questions lack unanimity. The reported rates of 82.5 and 18.8 percent give 52 and 93 flags, respectively. That makes 145.
+
+Even if all 120 unresolved questions are flagged, 25 flags remain. Those 25 cannot be cases that first reached a single answer in round 3. The final set would then have to contain exactly one answer and several answers at once. They must have closed before round 3.
+
+\subsection{Why counting by subject adds 36}
+Across all subjects, $1{,}577-1{,}524=53$. That calculation lets a spare place in Law absorb a Chemistry flag. The subject labels rule out that exchange. Engineering has three more unresolved questions than flags, Law has 29 and Math has four. Keeping those 36 places in their own subjects raises the minimum from 53 to 89. The same reasoning puts at least 36 unresolved questions outside the flag list.
+
+\vfill
+\topic{Rounding}For a reported percentage $p$ and denominator $n$, retain every integer $k$ with $|100k/n-p|\leq .05$. Every margin needed for this table has exactly one solution. Section 6 reports the separate intermediate readings that fail this check.
+
+\pstart
+\section{How far the counts can take us}
+In one subject let $N$ be the number of questions, $U$ the number still unresolved, and $A$ the number without final unanimity. Write $W$ and $C$ for the flagged wrong and correct agreements, and $F=W+C$. The missing count $H$ is the number of unresolved questions among those $F$ flags. Each remaining flag, $F-H$, concerns an earlier closure.
+
+\subsection{A restriction supplied by the scoring rule}
+At the final round Wang et al.\ keep each option whose probability is at least $1-\widehat q$ [1, Eq. 7]. Ten nonnegative probabilities sum to one. Some option must have probability at least $.10$. So if $\widehat q\geq .90$, an empty final set is impossible. This condition holds in seven subjects even allowing half a unit in the last printed decimal. In Math $\widehat q=.740$ and I allow empty sets.
+
+Where an empty set is impossible, an unresolved question with unanimous agreement must be flagged. Its set has neither zero nor one option. Hence at most $A$ unresolved questions can be outside the flagged list. Where an empty set remains possible, allow all $N-F$ unflagged places. With $B=A$ in the first case and $B=N-F$ in the second,
+\[
+ L=\max(0,U-B)\ \leq\ H\ \leq\ R=\min(U,F).
+ \qquad F-R\ \leq\ F-H\ \leq\ F-L .
+\]
+The minimum $F-R=\max(0,F-U)$ needs no nonemptiness assumption. The upper bound uses it. Chemistry has nine nonunanimous cases, so at least $120-9=111$ flags could only be on questions still waiting. Its closed count lies between 25 and 34.
+
+\subsection{Can both ends occur?}
+For any integer $h$ between $L$ and $R$, assign $h$ unresolved cases to flags. Of these, assign between $\max(0,h-C)$ and $\min(h,W)$ to wrong agreements. Put the remaining $U-h$ unresolved cases in nonunanimous places first. Use unflagged agreements for any surplus only where emptiness is allowed. Fill every vacant place with a resolved case. These assignments satisfy the selected counts and exclusions.
+
+This is the familiar problem of bounding cells with fixed margins [4]. The contribution here is applying that arithmetic to the two time rules and using the score threshold to exclude an otherwise possible cell. The endpoints are attainable for these count tables. They need not correspond to realizable model outputs under every other statistic in the paper. The \rep{results/witnesses.csv}{witness tables} contain constructed counts, never inferred question identities.
+
+\vfill
+\topic{A useful check}Dropping the nonemptiness restriction gives an upper bound of 972 closures by summing the smaller of the resolved and flagged counts in each row. The lower bound of 89 survives. A policy that forces later sets to stay inside earlier sets would change the problem [5].
+
+\pstart
+\section{Which mistakes are on the list?}
+Of 586 wrong final agreements, the original study flags 480. Among 3,434 right ones, it flags 1,097. The word \emph{wrong} refers to the answer at the end. To ask how many wrong final agreements remain available for review, keep the two kinds of flags separate.
+
+In Chemistry there are 52 wrong flags and 93 right flags. At least 111 flags are still waiting. Even filling those places with all 93 right answers leaves room that must be occupied by at least 18 wrong ones. It is also possible for all 52 wrong flags to be waiting. Summing the subject bounds gives 291 to 480. It would be a mistake to subtract 89 from 480 and call the result the number caught.
+
+\subsection{What if the manager can recover just one more count?}
+Suppose the manager can count how many flagged cases were still open, but cannot retrieve their grades. Let that count across subjects be $h$, and let $w$ of those have a wrong final agreement. The shaded region gives every possible pairing for the selected margins.
+\begin{center}
+\begin{tikzpicture}[x=3.17pt,y=.79pt,every node/.style={font=\chartfont}]
+\foreach \k in {300,350,400,450,480}{
+\draw[grid] (1384,\k)--(1488,\k);
+\node[left] at (1384,\k) {\k};}
+\fill[blue!14] (1384,291)--(1388,291)--(1488,391)--(1488,480)--(1388,480)--(1384,476)--cycle;
+\draw[blue,very thick] (1384,476)--(1388,480)--(1488,480);
+\draw[teal,very thick] (1384,291)--(1388,291)--(1488,391);
+\draw[orange,thick] (1400,303)--(1400,480);
+\foreach \y in {303,480}{\fill[orange] (1400,\y) circle (2pt);}
+\node[anchor=west,text=navy,font=\chartfontb] at (1403,435){1,400 waiting};
+\node[anchor=west,text=navy] at (1403,416){303 to 480 wrong final agreements};
+\draw[navy] (1384,485)--(1384,279)--(1488,279);
+\foreach \k/\s in {1384/{1,384},1400/{1,400},1440/{1,440},1488/{1,488}}{\node[below] at (\k,279){\s};}
+\node[rotate=90] at (1371,380){Wrong among them};
+\node at (1436,238){Flagged questions still waiting};
+\end{tikzpicture}
+\end{center}
+\figcap{2}{A vertical slice gives the range after recovering one total. The edges are integer bounds connected for readability. The shaded area assigns no probabilities. \rep{results/frontier.csv}{Every slice is available as a table.}}
+
+\smallskip
+For each subject, if $h_d$ places are filled, at least $\max(0,h_d-C_d)$ and at most $\min(W_d,h_d)$ are wrong. Start each subject at its minimum $L_d$. To minimize wrong answers as $h$ rises, fill every available right place first, up to $R_d$. To maximize them, reverse the order. Here the resulting limits are
+\[
+ \max(291,h-1{,}097)\leq w\leq\min(480,h-908),\quad 1{,}384\leq h\leq1{,}488.
+\]
+Both limits use the same unknown total. They still say nothing about the quality of the earlier released answer.
+
+\pstart
+\section{A different list for a different job}
+\subsection{Finding mistakes in answers already sent}
+Math has the shortest review list. It also gives a particularly useful test of what that list can do. In rounds 0, 1 and 2, respectively, 506, 130 and 24 questions first reached a single answer. The reported accuracies among those newly resolved were 96.4, 89.2 and 83.3 percent. They imply 18, 14 and 4 mistakes. That is 36 earlier wrong answers among 660 early closures [1, Table 1].
+
+There are only eight Math flags at the end. Even if each pointed to a different early mistake, at least 28 mistakes would remain outside the list. Adding all ten questions without unanimous agreement would still leave at least 18 outside. This calculation gives the reviewer every advantage. It says nothing about how often a reviewer would recognize or repair a mistake.
+
+\subsection{Replacing the rule that sends work to the desk}
+A second comparison keeps the round fixed. One rule flags the multi-option sets among unanimous cases. The other defers whenever the highest aggregate probability is below $.95$ [1, Table 13]. Each pair below gives counts on the same final agreements. ``Changes'' is a minimum number of cases whose review status would differ.
+
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Wrong agreements}&\multicolumn{2}{c}{Right agreements}& Net & Fewest\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Subject&Set&Fixed&Set&Fixed& added& changes\\
+\midrule
+Engineering&73&69&154&96&62&62\\
+Law&158&143&330&259&86&86\\
+Chemistry&52&49&93&52&44&44\\
+Physics&41&40&48&57&$-8$&10\\
+Math&4&21&4&40&$-53$&53\\
+Economics&31&26&96&93&8&8\\
+Health&59&55&232&179&57&57\\
+Psychology&62&62&140&145&$-5$&5\\
+\midrule
+Total&480&465&1,097&921&191&325\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\textsf{\bfseries Table 2}\enspace Subtract fixed from set within each grade. Sum signed differences for net workload and absolute differences for the minimum number of changes. \rep{results/policies.csv}{Counts and bounds.}\par}
+
+Switching from fixed to set adds at least 258 names and removes at least 67. A team that has already assigned out the work cares about both numbers. In Physics alone the net reduction of eight hides at least one addition and nine removals. The comparisons use the full final list, before any check of prior closure. Neither column measures the effect of hiring reviewers. A decision to pay for review would also require service time, correction rates and the cost of a mistaken intervention.
+
+\pstart
+\section{Checks that could change the interpretation}
+\subsection{Another group of agents}
+Wang et al.\ ran a second ensemble on five of the subjects, with a final round numbered 4. Table 15 again gives cumulative first resolutions. Table 17 describes its flags as non-singletons. I retain that wording, since it is less specific about empty sets than Table 3. The minimum needs only that a flagged question is not a final singleton.
+
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Subject & Cases & Resolved & Waiting & Flags & Minimum closed\\
+\midrule
+Engineering &485&232&253&283&30\\
+Law &551&75&476&468&0\\
+Chemistry &566&448&118&154&36\\
+Physics &650&593&57&73&16\\
+Math &676&673&3&9&6\\
+\midrule
+Total &2,928&2,021&907&987&88\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\textsf{\bfseries Table 3}\enspace Second ensemble, \wang{22}{Tables 15 and 17} [1]. Ignoring subject gives 80. Questions can recur across the two ensembles, so I keep the totals separate.\par}
+
+\subsection{Three percentages I could not invert}
+Under direct rounding to the nearest tenth, three intermediate entries in the primary results have no integer solution. For Law at round 2, 30 of 551 gives 5.44 percent and 31 gives 5.63. The table prints 5.5. For Health at that round, 129 of 409 gives 31.54 and 130 gives 31.78. The table prints 31.6. Chemistry has 245 first resolutions at round 0. Of those, 238 and 239 successes give 97.14 and 97.55 percent to two decimals. The latter is slightly above 97.55 before rounding. Neither yields 97.5 directly.
+
+I cannot determine the reporting convention from the tables alone. I leave these cells and two dependent round differences unavailable in the \rep{results/rounds.csv}{round audit}. None supplies a number to Table 1 of this report or to the Math calculation. A single case change to $F$ or $U$ in one subject moves the minimum by at most one, since the positive part of a difference has slope at most one.
+
+\subsection{When the comparison would fail}
+The result requires the same questions and prediction sets for the shared prefix of both readings. If the stopping run regenerated answers, used a different split, or recalibrated after removing cases, the case overlap would need fresh evidence. I cannot verify identity from the margins. The released repository [6] describes the method and excludes generated result logs. The bounds concern the matched reading of the published tables.
+
+There is no sampling interval around 89. It is a lower bound for a specified finite collection. Another split, a different option set, or a different team might give a different bound. A separate budgeted policy study [7] uses its own split. The secondary calculation checks the procedure under a second reported configuration.
+
+\pstart
+\section{What I would keep in the log}
+With one more cross-count per subject, the main uncertainty disappears. Among the final flags, how many questions had already reached a single option? Or, equivalently, how many unresolved questions are absent from the list? Add that latter count to $F-U$ to obtain the exact number of earlier closures.
+
+For a live system I would keep the first release with its time, answer and version. I would give a later disagreement its own record and say who can reopen the case. A shadow continuation, where the agents keep working after the service has answered, also needs a separate identifier. Otherwise a table can give a careful account of what happened after the user left.
+
+\topic{Reproduction}The \rep{PROTOCOL.md}{analysis plan} was timestamped after reading the published evidence and before running the count reconstruction. This is exploratory work. The repository includes the transcribed margins, the endpoint constructions, a checker for complete continued traces and tests against enumerated small tables. The release contains no new model runs or benchmark question text. The \rep{README.md}{reproduction guide} gives commands and source locations.
+
+\topic{Credit and review}Musa Emin Ozdem directed the study, independently checked the statistical denominators and the Chemistry overlap, and reviewed the distinction between adaptive resolution and fixed-round rejection. OpenAI Codex agents proposed the quantitative analysis, checked the literature, transcribed the tables, wrote and tested the software, and drafted the text and figures. A separate agent rechecked the headline arithmetic against the proceedings. This technical report has not undergone peer review.
+
+\section*{Sources}
+\begingroup\small\setlength{\parskip}{4pt}
+[1] Mengdie Flora Wang et al. (2026). \href{https://doi.org/10.18653/2026.emnlp-main.830}{From Debate to Decision: Conformal Social Choice for Safe Multi-Agent Deliberation}. EMNLP. See \wang{7}{Table 1}, \wang{8}{Tables 2--4}, \wang{21}{Table 13} and \wang{22}{Tables 15--17}. All empirical margins in this report come from this edition.
+
+[2] Jae Oh Woo (2026). \href{https://jaeohwoo.github.io/essays/why-consensus-is-not-correctness.html}{Why Consensus Is Not Correctness in Multi-Agent AI}. A coauthor's account of the distinction between agreement and action.
+
+[3] Yubo Wang et al. (2024). \href{https://arxiv.org/abs/2406.01574}{MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark}.
+
+[4] Kosuke Imai, Ying Lu and Aaron Strauss (2011). \href{https://imai.fas.harvard.edu/research/files/ecojss.pdf}{eco: R Package for Ecological Inference in $2\times2$ Tables}. Journal of Statistical Software, 42(5), Section 2.1.
+
+[5] Adria Binte Habib and Ibne Farabi Shihab (2026). \href{https://arxiv.org/abs/2610.20773}{Selection-Safe Conformal Early Exit: Distribution-Free Coverage under Adaptive Depth}. See Theorem 1 for a different set construction.
+
+[6] Amazon Science. \href{https://github.com/amazon-science/conformal-multi-agent-deliberation/tree/e425e23d7130d757e8027710d8ee47535e74b4e7}{Conformal Multi-Agent Deliberation}. Snapshot \texttt{e425e23}, README and \texttt{run\_evaluation.py}.
+
+[7] Mengdie Flora Wang et al. (2026). \href{https://arxiv.org/abs/2606.29654}{Budgeted Act-or-Defer Multi-Agent LLM Deliberation with Local Reliability Bounds}. A separate policy evaluation. Its results are not pooled here.
+\endgroup
+\vfill
+{\footnotesize\sffamily Musa Emin Ozdem \quad\textperiodcentered\quad CC BY 4.0 \hfill \reportlink}
+\end{document}

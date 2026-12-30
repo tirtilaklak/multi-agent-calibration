@@ -1,0 +1,12 @@
+{"run": "example", "case": "A", "domain": "practice", "round": 0, "set_size": 1, "unanimous": false}
+{"run": "example", "case": "A", "domain": "practice", "round": 1, "set_size": 2, "unanimous": false}
+{"run": "example", "case": "A", "domain": "practice", "round": 2, "set_size": 3, "unanimous": true}
+{"run": "example", "case": "B", "domain": "practice", "round": 0, "set_size": 3, "unanimous": false}
+{"run": "example", "case": "B", "domain": "practice", "round": 1, "set_size": 2, "unanimous": false}
+{"run": "example", "case": "B", "domain": "practice", "round": 2, "set_size": 1, "unanimous": false}
+{"run": "example", "case": "C", "domain": "practice", "round": 0, "set_size": 4, "unanimous": false}
+{"run": "example", "case": "C", "domain": "practice", "round": 1, "set_size": 3, "unanimous": false}
+{"run": "example", "case": "C", "domain": "practice", "round": 2, "set_size": 2, "unanimous": false}
+{"run": "example", "case": "D", "domain": "practice", "round": 0, "set_size": 4, "unanimous": false}
+{"run": "example", "case": "D", "domain": "practice", "round": 1, "set_size": 2, "unanimous": false}
+{"run": "example", "case": "D", "domain": "practice", "round": 2, "set_size": 0, "unanimous": false}

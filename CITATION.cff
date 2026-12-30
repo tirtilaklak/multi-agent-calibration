@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "Please cite the technical report and the original Wang et al. study separately."
+title: "Who Is Still Waiting? Review Queues After Multi-Agent Debate"
+type: software
+version: "1.0.0"
+date-released: 2026-12-30
+authors:
+  - family-names: Ozdem
+    given-names: Musa Emin
+    affiliation: ScienceToStartup
+    orcid: "https://orcid.org/0009-0002-9130-9101"
+repository-code: "https://github.com/tirtilaklak/multi-agent-calibration"
+url: "https://sciencetostartup.com/research/multi-agent-calibration/"
+license: MIT
+keywords:
+  - multi-agent debate
+  - MMLU-Pro
+  - calibration
+  - early stopping
+  - human review
+abstract: >-
+  A team of AI agents can agree on an answer after a system would already have released one. How many cases on a final review list would still be waiting? I compare two summaries of the same 4,158 MMLU-Pro questions reported by Wang and colleagues. One policy closes a question the first time a calibrated set has one answer. A separate diagnostic flags 1,577 final agreements whose sets contain several answers. At least 89 of those flags concern questions that would already have closed. Combining all eight subjects before counting gives a weaker minimum of 53. Under the published set rule and the stated margins, the number still waiting on the list ranges from 1,384 to 1,488. The tables leave open which early answers were wrong. A second ensemble gives a minimum of 88 closed cases among 987 flags. These counts describe two readings of the same debates. They measure neither actual human reviews nor prevented errors.
+preferred-citation:
+  type: report
+  title: "Who Is Still Waiting? Review Queues After Multi-Agent Debate"
+  authors:
+    - family-names: Ozdem
+      given-names: Musa Emin
+      affiliation: ScienceToStartup
+      orcid: "https://orcid.org/0009-0002-9130-9101"
+  institution:
+    name: ScienceToStartup
+  year: 2026
+  month: 12
+  version: "1.0"
+  doi: "10.5281/zenodo.25777504"
+  url: "https://sciencetostartup.com/research/multi-agent-calibration/"

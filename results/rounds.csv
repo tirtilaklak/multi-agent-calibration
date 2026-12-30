@@ -1,0 +1,58 @@
+ensemble,domain,round,cumulative,new,new_errors,status
+primary,Engineering,0,130,130,4,ok
+primary,Engineering,1,219,89,3,ok
+primary,Engineering,2,245,26,4,ok
+primary,Engineering,3,255,10,3,ok
+primary,Law,0,8,8,0,ok
+primary,Law,1,22,14,0,ok
+primary,Law,2,,,,check cumulative
+primary,Law,3,34,,,missing previous
+primary,Chemistry,0,245,245,,check accuracy
+primary,Chemistry,1,401,156,7,ok
+primary,Chemistry,2,436,35,1,ok
+primary,Chemistry,3,446,10,1,ok
+primary,Physics,0,311,311,5,ok
+primary,Physics,1,532,221,16,ok
+primary,Physics,2,559,27,3,ok
+primary,Physics,3,567,8,0,ok
+primary,Math,0,506,506,18,ok
+primary,Math,1,636,130,14,ok
+primary,Math,2,660,24,4,ok
+primary,Math,3,664,4,0,ok
+primary,Economics,0,220,220,6,ok
+primary,Economics,1,276,56,7,ok
+primary,Economics,2,296,20,5,ok
+primary,Economics,3,312,16,4,ok
+primary,Health,0,83,83,7,ok
+primary,Health,1,116,33,0,ok
+primary,Health,2,,,,check cumulative
+primary,Health,3,140,,,missing previous
+primary,Psychology,0,158,158,5,ok
+primary,Psychology,1,198,40,5,ok
+primary,Psychology,2,209,11,1,ok
+primary,Psychology,3,216,7,0,ok
+secondary,Engineering,0,100,100,4,ok
+secondary,Engineering,1,198,98,3,ok
+secondary,Engineering,2,213,15,2,ok
+secondary,Engineering,3,220,7,2,ok
+secondary,Engineering,4,232,12,0,ok
+secondary,Law,0,21,21,2,ok
+secondary,Law,1,42,21,3,ok
+secondary,Law,2,55,13,3,ok
+secondary,Law,3,68,13,3,ok
+secondary,Law,4,75,7,1,ok
+secondary,Chemistry,0,296,296,3,ok
+secondary,Chemistry,1,395,99,8,ok
+secondary,Chemistry,2,427,32,5,ok
+secondary,Chemistry,3,441,14,3,ok
+secondary,Chemistry,4,448,7,0,ok
+secondary,Physics,0,382,382,15,ok
+secondary,Physics,1,560,178,20,ok
+secondary,Physics,2,583,23,8,ok
+secondary,Physics,3,590,7,2,ok
+secondary,Physics,4,593,3,1,ok
+secondary,Math,0,524,524,27,ok
+secondary,Math,1,657,133,11,ok
+secondary,Math,2,671,14,6,ok
+secondary,Math,3,672,1,0,ok
+secondary,Math,4,673,1,0,ok
