@@ -34,6 +34,10 @@ On a GNU system, use `sha256sum -c SHA256SUMS`. [The run log](docs/expected.txt)
 - [Conformal vs fixed .95](results/policies.csv). The net addition is 191. At least 258 questions enter and 67 leave.
 - [Analysis plan](PROTOCOL.md) and [timestamp verification](provenance/README.md). This is a retrospective study. The authors' article and earlier calculations were already available.
 
+## What happens to work already assigned?
+
+A [follow-up calculation](docs/thresholds.md) compares two thresholds applied to the same final scores. The review list gains just two wrong agreements overall. In fact 39 enter and 37 leave. Across all final agreements **500 cases change status**. For the separate multi-option comparison in the paper, using the score rules tightens the count-only ceiling from 1,583 to 1,319. The minimum stays 325. Run `python3 -B src/thresholds.py` for the [additional table](results/thresholds.csv). This supplement is on the main branch, after [v1.0.0](https://github.com/tirtilaklak/multi-agent-calibration/releases/tag/v1.0.0).
+
 ## Use the check on a new debate
 
 ```sh

@@ -1,0 +1,17 @@
+domain,truth,fixed,top1,top1_in,top1_out,multi,inclusion,multi_min,multi_ceiling_counts,multi_ceiling_scores
+Engineering,wrong,69,74,5,0,73,fixed_subset,4,24,4
+Engineering,correct,96,164,68,0,154,fixed_subset,58,250,58
+Law,wrong,143,160,17,0,158,fixed_subset,15,23,15
+Law,correct,259,335,76,0,330,fixed_subset,71,99,71
+Chemistry,wrong,49,42,0,7,52,undetermined,3,25,25
+Chemistry,correct,52,29,0,23,93,undetermined,41,145,145
+Physics,wrong,40,24,0,16,41,undetermined,1,35,35
+Physics,correct,57,20,0,37,48,undetermined,9,105,105
+Math,wrong,21,7,0,14,4,set_subset,17,25,17
+Math,correct,40,2,0,38,4,set_subset,36,44,36
+Economics,wrong,26,33,7,0,31,undetermined,5,43,43
+Economics,correct,93,136,43,0,96,undetermined,3,189,189
+Health,wrong,55,64,9,0,59,undetermined,4,20,20
+Health,correct,179,290,111,0,232,undetermined,53,259,259
+Psychology,wrong,62,63,1,0,62,undetermined,0,12,12
+Psychology,correct,145,173,28,0,140,undetermined,5,285,285
