@@ -18,6 +18,8 @@ Wang and colleagues measured two things. A question can close the first time the
 
 The two rows may reuse questions. Keep them separate. In the main row, the rule for constructing a set narrows the number already closed to 89–193 under the selected constraints. No member of the list can be identified from these tables. A wrong final agreement can follow a correct earlier answer. Review requires a way to reopen a case and a record of what was actually sent.
 
+**[New analysis · Where should 100 review slots go?](followup/decision/README.md)** · [Reproduce offline](followup/decision/check.py)
+
 ## Two histories behind the same review flag
 
 [Follow-up analysis and checks](followup/README.md) · [Companion essay](https://musaeminozdem.com/writing/the-people-who-already-hung-up)
