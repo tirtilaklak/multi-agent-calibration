@@ -1,0 +1,4 @@
+{"run":"invented","domain":"practice","case":"A","round":0,"set_size":1,"unanimous":false}
+{"run":"invented","domain":"practice","case":"A","round":1,"set_size":2,"unanimous":true}
+{"run":"invented","domain":"practice","case":"B","round":0,"set_size":2,"unanimous":false}
+{"run":"invented","domain":"practice","case":"B","round":1,"set_size":2,"unanimous":true}

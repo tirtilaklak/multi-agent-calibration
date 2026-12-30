@@ -16,6 +16,18 @@ Wang and colleagues measured two things. A question can close the first time the
 
 The two rows may reuse questions. Keep them separate. In the main row, the rule for constructing a set narrows the number already closed to 89–193 under the selected constraints. No member of the list can be identified from these tables. A wrong final agreement can follow a correct earlier answer. Review requires a way to reopen a case and a record of what was actually sent.
 
+## Two histories behind the same review flag
+
+[Follow-up analysis and checks](followup/README.md) · [Companion essay](https://musaeminozdem.com/writing/the-people-who-already-hung-up)
+
+The plan records a same-day freeze. Its timestamp cannot establish which results the analysts had seen.
+
+OpenAI Codex agents prepared the follow-up for Musa Emin Ozdem. It has not had independent human review. The linked paper records the original contributions.
+
+[Eight studies of agent evaluation](https://sciencetostartup.com/research/agent-evaluation/)
+
+[SWE-CI](https://sciencetostartup.com/research/when-the-pass-count-holds/) · [SREGym](https://sciencetostartup.com/research/sre-incident-diagnosis/) · [RSIBench](https://sciencetostartup.com/research/recursive-self-improvement/) · [Ramsey checkpoints](https://sciencetostartup.com/research/scientific-discovery/) · [WebArena-Pro](https://sciencetostartup.com/research/computer-use/) · [DuplexWorld-Omni](https://sciencetostartup.com/research/multimodal-agents/) · [DivEMT and QE4PE](https://sciencetostartup.com/research/economically-valuable-knowledge-work/) · [MMLU-Pro debate](https://sciencetostartup.com/research/multi-agent-calibration/)
+
 ## Reproduce in a minute
 
 Use Python 3.9 or later. There are no package dependencies, model calls or online data pulls. From the root of a fresh copy, run the tests first to compare the shipped CSVs to a fresh reconstruction.
@@ -52,6 +64,8 @@ Start with Mengdie Flora Wang and colleagues, [From Debate to Decision](https://
 
 Musa Emin Ozdem directed the study and independently reviewed denominators, the Chemistry calculation and interpretation. OpenAI Codex agents proposed the analysis, reviewed sources, prepared the data, wrote and tested code and drafted the report. One agent independently re-extracted the headline counts from the proceedings.
 
-Please cite [the report](paper/citation.bib) and the source article. Original software is MIT licensed. The report, original figures, documentation and derived tables are CC BY 4.0 to the extent of the author's rights. [Terms](LICENSE).
+Please cite [the report](paper/citation.bib) and the source article. Original software is MIT licensed. The report, original figures, documentation and derived tables are CC BY 4.0 to the extent of the author's rights. [Terms](NOTICE.md).
 
 **Collaboration.** Maintainers who retain complete shadow debates can test the interval. Open an issue with the subject, final round, number of questions, number still open and the count of final flags that had closed earlier. Omit prompts, personal details, keys and proprietary responses.
+
+[Software license](LICENSE) · [Rights and attribution for other materials](NOTICE.md)
