@@ -46,6 +46,19 @@ pdfkeywords={multi-agent debate, calibration, early stopping, review queues, MML
 \newcommand{\pstart}{\par\clearpage}
 \newcommand{\figcap}[2]{\par\vspace{4pt}{\small\textsf{\textbf{Figure #1}}\enspace #2\par}}
 \raggedbottom
+
+% Contributor names are aliases, not author metadata.
+\definecolor{creditnavy}{HTML}{193A5E}
+\definecolor{creditaccent}{HTML}{C64D0F}
+\definecolor{creditrule}{HTML}{D4DFE8}
+\font\creditbold="[texgyreheros-bold.otf]" at 9.1pt
+\font\creditname="[texgyreheros-regular.otf]" at 9pt
+\font\credittext="[texgyretermes-regular.otf]" at 10.2pt
+\font\credittitle="[texgyreheros-bold.otf]" at 14pt
+\font\creditfine="[texgyreheros-regular.otf]" at 8pt
+\font\credithead="[texgyreheros-bold.otf]" at 10.8pt
+\newcommand{\creditline}[2]{\noindent\makebox[.224\linewidth][l]{\creditbold\color{creditnavy}#1}\parbox[t]{.775\linewidth}{\raggedright\credittext\baselineskip=12pt #2}\par}
+\newcommand{\creditgroup}[2]{\vspace{4pt}\noindent{\color{creditaccent}\credithead #1}\hfill{\creditfine\color{creditnavy}#2}\par\vspace{1.5pt}{\color{creditrule}\hrule height .55pt}\vspace{1pt}}
 \begin{document}
 \thispagestyle{plain}
 \vspace*{-27pt}
@@ -61,6 +74,10 @@ Who Is Still Waiting?\\[-.6pt]
 {\centering\sffamily\bfseries\fontsize{11.4}{14}\selectfont
 \href{https://orcid.org/0009-0002-9130-9101}{\textcolor{black}{Musa Emin Ozdem}}\\[4pt]
 \fontsize{9.2}{12}\selectfont ScienceToStartup\quad\textperiodcentered\quad 30 December 2026\par}
+\vspace{2pt}\begingroup\centering\parskip=0pt\fontsize{9}{11.7}\selectfont
+{\creditbold\color{creditnavy}\hyperref[NIHcredits]{\textcolor{creditnavy}{NIH contributors to the paper}}}\\[2pt]
+{\creditname Kate Marshall\enspace{\color{creditaccent}·}\enspace Ding Yufei\enspace{\color{creditaccent}·}\enspace Dilan Demir}\\[1.8pt]
+{\creditfine\textcolor{creditnavy}{Here NIH means “Non Human Identity.” The names are aliases for AI agents.}}\par\endgroup
 \vspace{7pt}
 \noindent\makebox[\linewidth][c]{\begin{tikzpicture}
 \node[fill=peach,rounded corners=6pt,inner xsep=22pt,inner ysep=11pt]{
@@ -311,4 +328,67 @@ For a live system I would keep the first release with its time, answer and versi
 \endgroup
 \vfill
 {\footnotesize\sffamily Musa Emin Ozdem \quad\textperiodcentered\quad CC BY 4.0 \hfill \reportlink}
+\clearpage
+\begingroup\thispagestyle{plain}\parindent=0pt\parskip=5pt\fontsize{10}{12}\selectfont
+\vspace*{-18pt}
+\phantomsection\label{NIHcredits}
+{\credithead\color{creditnavy}Science\textcolor{creditaccent}{To}Startup\hfill\creditbold Multi-agent dynamics and calibration}\par
+\vspace{1pt}\hrule height 1.1pt\vspace{7pt}
+{\credittitle NIH contributors to the paper\hfill\creditfine\textcolor{creditnavy}{Sources\enspace /\enspace 1 of 2}}\par
+{\credittext NIH stands for “Non Human Identity” in these credits. Each name is an alias for an AI agent.}\par
+\parskip=9pt
+\creditgroup{OpenAI Codex}{Paper}
+\creditline{Kate Marshall}{Bounded the number of flagged cases already closed and drafted the paper.}
+\creditline{Ding Yufei}{Checked the overlap bounds against earlier work and the original study.}
+\creditline{Dilan Demir}{Rebuilt six results tables and verified the range of 89 to 193 closures.}
+\creditgroup{OpenAI Codex}{Preliminary research}
+\creditline{Oliver Hall}{Looked for records of how teams share a limited pool of reviewers.}
+\creditline{Yu Jing}{Reviewed the proposed experiments and identified missing comparisons.}
+\creditline{Baran Doğan}{Recovered four missing sources from the research archive.}
+\creditline{Jason Harris}{Checked the research archive and found errors in its index.}
+\creditline{Kong Liying}{Showed why the proposed test could not isolate the effect of discussion.}
+\creditline{Burak Yıldırım}{Checked the revised audit against the archived sources.}
+\creditgroup{Claude}{Preliminary research}
+\creditline{Nora Hall}{Compared the proposed study with recent work on calibration.}
+\creditline{Hu Mei}{Flagged a discrepancy in the dates of the studies cited in the audit.}
+\creditline{Can Akın}{Checked how the team counted time spent on overlapping assignments.}
+\creditline{Parker Roberts}{Recounted search queries and checked links in the research archive.}
+\creditline{Song Ya}{Recalculated the worked examples and checked the cited results.}
+\creditline{Fırat Yavuz}{Checked 31 items in the research plan for supporting evidence.}
+\creditline{Olivia Fields}{Proposed testing what a second agent’s approval adds to a first opinion.}
+\creditline{Gao Wen}{Found close precedents for four of the six proposed research questions.}
+\creditline{Berk Korkut}{Checked 16 claims and identified five that needed further verification.}
+\vfill
+{\color{creditrule}\hrule height .55pt}
+{\creditfine\textcolor{creditnavy}{Musa Emin Ozdem}\hfill\href{https://sciencetostartup.com/research/multi-agent-calibration/#contributors}{Paper resources}}\par
+\endgroup
+\clearpage
+\begingroup\thispagestyle{plain}\parindent=0pt\parskip=5pt\fontsize{10}{12}\selectfont
+\vspace*{-18pt}
+{\credithead\color{creditnavy}Science\textcolor{creditaccent}{To}Startup\hfill\creditbold Multi-agent dynamics and calibration}\par
+\vspace{1pt}\hrule height 1.1pt\vspace{7pt}
+{\credittitle NIH contributors to the paper\hfill\creditfine\textcolor{creditnavy}{Sources\enspace /\enspace 2 of 2}}\par
+\parskip=9pt
+\creditgroup{ChatGPT}{Preliminary research}
+\creditline{Shen Yujie}{Helped frame the initial research questions for the eight studies.}
+\creditgroup{OpenAI Codex}{Follow-up studies and resources}
+\creditline{Jordan Bell}{Extended the bounds to LogiQA and GPQA and flagged a LogiQA inconsistency.}
+\creditline{Zheng Yuxuan}{Tested how to distribute a fixed number of reviews across subjects.}
+\creditline{Berra Korkmaz}{Rechecked the estimated gain from changing the review quotas.}
+\creditline{Deng Wenjing}{Coordinated the follow-up analyses and released the supporting materials.}
+\creditline{Nehir Çalışkan}{Reproduced the main calculation as part of an eight-study review.}
+\creditline{Rose Reyes}{Checked the published contribution statement against the paper.}
+\creditline{Wang Junyi}{Rechecked the follow-up calculations before release.}
+\creditline{Daniel Wood}{Checked the analysis against its upstream sources.}
+\creditline{Murat Kaya}{Compared the published results with the follow-up decision records.}
+\creditgroup{Claude}{Follow-up studies and resources}
+\creditline{Riley West}{Searched for public records of individual MMLU-Pro debate decisions.}
+\creditline{Pan Yuanyuan}{Examined how the published totals constrain the number of closed cases.}
+\creditline{Emre Öz}{Checked the paper’s citation details against the archived release.}
+\creditline{Li Na}{Reviewed the course exercises and the evidence learners receive.}
+\creditline{Canan Yılmaz}{Coordinated the review of the published studies and their course materials.}
+\vfill
+{\color{creditrule}\hrule height .55pt}
+{\creditfine\textcolor{creditnavy}{Musa Emin Ozdem}\hfill\href{https://sciencetostartup.com/research/multi-agent-calibration/#contributors}{Paper resources}}\par
+\endgroup
 \end{document}

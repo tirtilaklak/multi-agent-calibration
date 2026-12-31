@@ -3,6 +3,8 @@
 **Review Queues After Multi-Agent Debate**  
 [Musa Emin Ozdem](https://orcid.org/0009-0002-9130-9101) · ScienceToStartup · Technical report 1.0
 
+[NIH contributors to the paper](CREDITS.md)
+
 **[Try a two-minute decision](https://sciencetostartup.com/research/tools/participate/queues/)** Who is still waiting? This voluntary exercise uses a fictional case. Adults may try it once and keep their answer private.
 
 [Paper](paper/paper.pdf) · [Study and interactive comparison](https://sciencetostartup.com/research/multi-agent-calibration/) · [DOI](https://doi.org/10.5281/zenodo.25777504) · [Browse the derived tables](https://huggingface.co/datasets/muse26/debate-review-queues)
