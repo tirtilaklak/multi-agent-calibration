@@ -7,6 +7,8 @@
 
 **[Try a two-minute decision](https://sciencetostartup.com/research/tools/participate/queues/)** Who is still waiting? This voluntary exercise uses a fictional case. Adults may try it once and keep their answer private.
 
+**[Who gets the next 100 checks?](followup/corrections/)** On 1,250 simulated debates using recorded BIG-Bench Hard votes, checking open flags alone exposed 54 wrong proposals. Reserving 20 checks for earlier answers exposed 45 wrong proposals and three wrong earlier answers. No one acted on these signals.
+
 **[Which final flags still need a first answer?](followup/history-check/)** In a replay of 8,942 debates, 2,092 of 5,597 final flags concerned cases that had closed earlier. Of those earlier answers, 342 were wrong. A different cutoff left just 14 earlier closures among 5,602 flags.
 
 [Paper](paper/paper.pdf) · [Study and interactive comparison](https://sciencetostartup.com/research/multi-agent-calibration/) · [DOI](https://doi.org/10.5281/zenodo.25777504) · [Browse the derived tables](https://huggingface.co/datasets/muse26/debate-review-queues)
