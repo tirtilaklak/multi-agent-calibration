@@ -69,3 +69,13 @@ python3.11 -IBO verify.py
 The check reconstructs selection and verifies aggregate arithmetic. To reproduce the external human tables or run the same comparison with your own model decisions, see [sources and instructions](methods.md). The original judgments and benchmark text stay out of this release.
 
 OpenAI Codex prepared this follow-up for Musa Emin Ozdem. GPT-6.2 Sol and GPT-6.1 Terra answered the model packets. We analyzed published human data separately. No independent human reviewer checked these 922 cases. [Parent report](https://doi.org/10.5281/zenodo.25777504)
+
+## What if the team picked 100 pending flags at random?
+
+Consider two ways to select 100 of the 503 pending flags. One takes the highest-ranked 100. The other samples uniformly without replacement. Sol made 23 net corrections on the first 100 ranked flags. A uniform draw of 100 from all 503 pending flags would average **13.52** using the same recorded decisions. Reserving 20 places for earlier answers produced 18. That exceeds the random average and falls short of the ranked list on equally weighted net corrections. The replay measures neither review time nor user benefit.
+
+Sol fixed 70 answers and introduced two errors in the 503. The other 431 contribute zero to the net. Multiply 68 by 100/503 for the mean. Counting every possible draw without replacement gives a **10.58%** chance of reaching at least 18 net corrections. This is the probability under the specified draw, conditional on the recorded judgments. It does not estimate how often a new model run would succeed.
+
+Under the separate [bracket interpretation](sensitivity.md), Terra averaged 12.92 over uniform draws, with a 14.32% chance of reaching 17. Its ranked result was 22. The unmodified format rule still excludes Terra’s extended review series. The [policy table](results/policy.csv) supplies all counts. We held the single-letter archive key and model decisions fixed. A different question order or grading key could change them.
+
+Run `python3.11 -IBO decision_check.py` in this folder for the [offline calculation](decision_check.py). This exploratory check uses existing records. OpenAI Codex prepared it for Musa Emin Ozdem with input from GPT-6.2 Sol and GPT-6.1 Terra.
