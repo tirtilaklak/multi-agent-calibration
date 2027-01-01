@@ -57,6 +57,21 @@ def packets(rows):
     return groups
 
 
+def listed_options(prompt):
+    """Read one choice label per line below the archive's Options heading."""
+    lines = prompt.splitlines()
+    check(lines.count('Options:') == 1, 'Expected one option list')
+    labels = []
+    for line in lines[lines.index('Options:')+1:]:
+        match = re.fullmatch(r'\(([A-Z])\) \S.*', line)
+        check(match is not None, 'Malformed option line')
+        labels.append(match[1])
+    options = ''.join(labels)
+    check(len(options) >= 2 and options == 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:len(options)],
+          'Expected consecutive option labels starting at A')
+    return options
+
+
 def material(path, rows):
     raw = path.read_bytes()
     check(rebuild.extract(raw) == (BASE/'ballots.csv').read_bytes(), 'Source mismatch')
@@ -67,7 +82,7 @@ def material(path, rows):
         if not (row.early or row.flag):
             continue
         r = archive[row.i]
-        options = ''.join(re.findall(r'\(([A-Z])\)', r['prompt']))
+        options = listed_options(r['prompt'])
         votes = [[a['parsed_answer'] for a in t['agents']] for t in r['round_outputs']]
         ok = [len(set(v)) == 1 and v[0] in list(options) for v in votes]
         low = [v < float(cut['cut'+str(i)]) for i,v in enumerate(r['signals']['token_entropy'])]
@@ -76,6 +91,7 @@ def material(path, rows):
               'Queue inconsistency')
         proposed = votes[j][0]
         truth = r['answer'][1]
+        check(truth in options, 'Unlisted reference answer')
         check((proposed != truth) == (row.correction or row.open_error), 'Grade inconsistency')
         keys[row.i] = dict(options=options, proposal=proposed, truth=truth)
     return archive, keys

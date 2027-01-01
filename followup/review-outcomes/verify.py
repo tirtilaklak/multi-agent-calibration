@@ -3,7 +3,7 @@ from pathlib import Path
 import csv, sys
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from review import ballots, queues, code
+from review import ballots, queues, code, listed_options
 from review import packets, contrasts, grade, parse, check, CHECKPOINTS, PAIRS, MODELS, ARMS
 
 
@@ -117,7 +117,33 @@ def models(rows):
                   int(pairs[a+('reserve_all','open')]['net'])==expected[0],'headline')
 
 
+def option_validation():
+    base='Choose one.\nOptions:\n(A) first\n(B) second'
+    # A reference to (C) in the stem or option text must never create a third choice.
+    for prompt in ('The diagram marks a point (C). '+base,'(C) marks a point.\n'+base,
+                   base+' refers to (C)'):
+        key=dict(options=listed_options(prompt),proposal='A',truth='A')
+        for arm in ARMS:
+            prefix=code(1,arm)+' '
+            for letter in 'AB?':
+                check(parse(prefix+letter,[1],arm,{1:key})=={1:letter},'valid choice rejected')
+            try:
+                parse(prefix+'C',[1],arm,{1:key})
+            except ValueError:
+                continue
+            raise ValueError('unlisted option accepted')
+    check(listed_options(base+'\n(C) third')=='ABC','listed option missing')
+    for bad in (base.replace('Options:\n',''),base+'\nOptions:',base+'\n(A) repeated',
+                base+'\n(D) skipped',base+'\n(C) ',base+'\nextra text','Options:\n(A) first'):
+        try:
+            listed_options(bad)
+        except ValueError:
+            continue
+        raise ValueError('malformed option list accepted')
+
+
 def validation(rows):
+    option_validation()
     manifest=read('packets')
     groups=packets(rows)
     check({r['batch']:int(r['n']) for r in manifest}=={arm+str(j):len(g) for arm in ARMS
