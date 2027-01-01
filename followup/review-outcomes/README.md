@@ -82,4 +82,4 @@ Run `python3.11 -IBO decision_check.py` in this folder for the [offline calculat
 
 ### Reuse check
 
-An explicitly empty set of accepted answers now gives neither choice credit. Omitting the set still selects the archive key. The original geometry check already requires a credited answer, so it cannot pass an empty set to the scorer. The released counts are unchanged.
+An explicitly empty set of accepted answers now gives neither choice credit. Omitting the set still selects the archive key. The geometry comparison now reads the option heading on its own line. The earlier archive extractor still checks its pinned source and scans the full prompt for parenthesized letters. A new source with such letters in the question could fail that earlier step. The original geometry check already requires a credited answer, so it cannot pass an empty set to the scorer. The released counts are unchanged.

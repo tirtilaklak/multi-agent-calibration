@@ -5,7 +5,7 @@ import argparse, json, re, sys
 from urllib.request import urlopen
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from review import ballots, check, digest, material, queues, table, CHECKPOINTS
+from review import listed_options, ballots, check, digest, material, queues, table, CHECKPOINTS
 
 GOOGLE='https://raw.githubusercontent.com/google/BIG-bench/092b196c1f8f14a54bbc62f24759d43bde46dd3b/bigbench/benchmark_tasks/geometric_shapes/task.json'
 BBH='https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/geometric_shapes.json'
@@ -38,9 +38,14 @@ def credited(archive, google=None, bbh=None):
         prompt=r['prompt'].strip()
         check(prompt not in seen and selected[prompt]==r['answer'],'Mismatch between BBH and SAUCE')
         seen.add(prompt)
-        stem, options=prompt.split('Options:')
+        labels = listed_options(prompt)
+        lines = prompt.splitlines()
+        split_at = lines.index('Options:')
+        stem = '\n'.join(lines[:split_at])
+        options = '\n'.join(lines[split_at+1:])
         weights=scores[stem.strip()]
-        opts=dict(re.findall(r'\(([A-Z])\) (.+)',options))
+        opts=dict(re.findall(r'^\(([A-Z])\) (.+)$',options,re.M))
+        check(''.join(opts) == labels, 'Inconsistent option labels')
         check(len(weights)==len(opts) and set(opts.values())==set(weights),'Choice mismatch')
         check(set(weights.values())=={0,1},'Unexpected score')
         result[i]={letter for letter,opt in opts.items() if weights[opt]==1}
