@@ -1,0 +1,4 @@
+mode,n,judges,questions,incorrect_positions,correct_positions,wrong_to_right,right_to_wrong,net,net_per_100,crossover_wrong_share_if_rates_constant,question_p025,question_p975,judge_id_p025,judge_id_p975
+all,477,21,47,239,238,155,19,136,28.5115,0.109604,23.7581,33.2649,23.0612,34.5188
+static,239,21,47,115,124,68,10,58,24.2678,0.120017,17.8082,30.7054,18.0723,30.9013
+interactive,238,21,47,124,114,87,9,78,32.7731,0.101142,26.5217,39.3805,25.6198,40.0862

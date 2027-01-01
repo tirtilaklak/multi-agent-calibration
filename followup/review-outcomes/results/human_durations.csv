@@ -1,0 +1,4 @@
+condition,observations,workers,correct,over_90_seconds,mean_open_to_submit,median_open_to_submit,mean_hit_to_submit
+p,4392,150,2838,1269,66.0587,69.0,129.4212
+ps,4321,144,3151,938,57.2985,55,120.3883
+psa,4413,147,3030,1010,59.2699,57,128.5867

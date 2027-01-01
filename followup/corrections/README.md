@@ -2,6 +2,8 @@
 
 **Musa Emin Ozdem** · ScienceToStartup · 30 December 2026
 
+**[Grading update · 1 January 2027](../review-outcomes/)** These tables use the single answer in BIG-Bench Hard. The original geometry task accepts a second option on 50 questions. Crediting both lowers the open-queue count from 54 to 42 at 100 checks. Either reservation then exposes more errors in each group than pooling does. The new comparison also measures what two models corrected.
+
 A reviewer can check 100 questions. Some answers are waiting to go out. Others went out earlier in the simulation. Saving 20 places for that second group exposed three earlier mistakes while leaving nine more wrong proposals unchecked.
 
 We applied the [previous MMLU-Pro thresholds](../history-check/README.md) to 1,250 recorded debates on five BIG-Bench Hard tasks. Each question costs one place. The counts below describe wrong answers a reviewer would see if they inspected every selected case. No one reviewed, delivered or corrected answers in this replay.
@@ -13,7 +15,7 @@ We applied the [previous MMLU-Pro thresholds](../history-check/README.md) to 1,2
 | Reserve 20 for earlier releases with a final flag | 80 | 20 | 45 | 3 |
 | Reserve 20 for any earlier release | 80 | 20 | 45 | 3 |
 
-**At this budget, either pool the flags or inspect open cases alone.** Suppose a team assigns a constant value to finding an earlier error relative to finding a pending error. Pooling finds four earlier errors at a cost of eleven pending ones. Above a value of 2.75, pooling wins. Below it, open cases win. At 2.75 those two policies tie. Neither reservation wins at any nonnegative weight. This interpretation assumes equal inspection costs and a linear value for each kind of error.
+**With one accepted letter at this budget, pooling and open checks can each win.** Suppose a team assigns a constant value to finding an earlier error relative to finding a pending error. Pooling finds four earlier errors at a cost of eleven pending ones. Above a value of 2.75, pooling wins. Below it, open cases win. At 2.75 those two policies tie. Neither reservation wins at any nonnegative weight. This interpretation assumes equal inspection costs and a linear value for each kind of error.
 
 At 200 places, reserving 40 for flagged earlier releases found 77 wrong proposals and six wrong earlier answers. Pooling found 73 and six. The preference changes with capacity. A requirement to inspect some minimum number of earlier answers would change the decision too.
 

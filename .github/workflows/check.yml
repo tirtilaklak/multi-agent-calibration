@@ -21,6 +21,8 @@ jobs:
           python3 -IBO followup/corrections/policy_ranges.py
           python3 -IBO followup/corrections/test_ranges.py
           python3 -BO followup/corrections/replay.py
+      - name: Verify the review outcome tables
+        run: python3 -IBO followup/review-outcomes/verify.py
       - name: Verify history check
         run: |
           python3 -BO followup/history-check/check.py

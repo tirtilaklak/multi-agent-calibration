@@ -7,7 +7,9 @@
 
 **[Try a two-minute decision](https://sciencetostartup.com/research/tools/participate/queues/)** Who is still waiting? This voluntary exercise uses a fictional case. Adults may try it once and keep their answer private.
 
-**[Who gets the next 100 checks?](followup/corrections/)** On 1,250 simulated debates using recorded BIG-Bench Hard votes, checking open flags alone exposed 54 wrong proposals. Reserving 20 checks for earlier answers exposed 45 wrong proposals and three wrong earlier answers. No one acted on these signals.
+**[How many mistakes did a second model fix?](followup/review-outcomes/)** With 100 checks and the archive key, GPT-6.2 Sol gained 23 correct answers on open flags and GPT-6.1 Terra gained 22. Reserving 20 checks for earlier answers cost both models five net corrections. Crediting every choice accepted by the original geometry task widened the gap to six. The human studies used different questions.
+
+**[Who gets the next 100 checks?](followup/corrections/)** The original replay counted 54 wrong proposals on 100 open flags with a single accepted letter. Crediting the original geometry alternatives reduces that count to 42 and changes which queue exposes the most valuable errors.
 
 **[Which final flags still need a first answer?](followup/history-check/)** In a replay of 8,942 debates, 2,092 of 5,597 final flags concerned cases that had closed earlier. Of those earlier answers, 342 were wrong. A different cutoff left just 14 earlier closures among 5,602 flags.
 
