@@ -17,6 +17,20 @@ We applied the [previous MMLU-Pro thresholds](../history-check/README.md) to 1,2
 
 At 200 places, reserving 40 for flagged earlier releases found 77 wrong proposals and six wrong earlier answers. Pooling found 73 and six. The preference changes with capacity. A requirement to inspect some minimum number of earlier answers would change the decision too.
 
+## Does 2.75 hold across tasks?
+
+*Additional analysis from 1 January 2027. OpenAI Codex prepared the calculation and tests for Musa Emin Ozdem.*
+
+Which policy puts the most valuable errors in front of a reviewer? For each policy, add the number of pending errors it exposes to the number of earlier errors it exposes multiplied by their relative value. The largest total wins. Each check costs the same. Finding an error only puts it in front of a reviewer. The archive has no measurements of how often people would fix it or introduce another mistake. A policy that exposes more errors could yield fewer net corrections per hour.
+
+Suppose an earlier mistake counts twice as much as one still in the queue. With 100 checks and all five tasks, checking pending answers alone wins. Leave out adjective order and reserving 20 checks for earlier flagged answers wins. Leave out translation errors and pooling wins instead.
+
+Using the strict parser, round-specific cutoffs and 100 checks, we left out each task in turn. The highest weight at which pending answers alone still win or tie is 3, 9/4, 9/4, 9/5 and 2/3 for omissions 0 through 4 respectively. For example, with task 4 omitted, pending checks alone expose 45 errors. Pooling exposes 43 pending errors and three earlier ones. They tie when each earlier error counts for 2/3 of a pending error. With all tasks and the more permissive answer parser, the threshold is 17/7. These are comparisons of the same archived debates. A team choosing a policy still needs to measure what reviewers actually correct.
+
+The [weight ranges](policy_ranges.csv) cover all 32 combinations of parser, cutoffs, task set and budget in the original results. For each policy we ask when its pending errors plus its weighted earlier errors meet or exceed the other three totals. Both endpoints count. `inf` means there is no upper limit and `never` means the policy cannot tie or beat all three alternatives. This additional calculation followed the planned analysis.
+
+Run `python3.11 -IB policy_ranges.py` and `python3.11 -IB test_ranges.py` from this folder to check the ranges, including ties at the points where the preferred policy changes.
+
 ## Which earlier mistakes were visible?
 
 Among the 1,250 questions, the first two rounds produced 419 early releases, 43 wrong. Of those errors, 40 had a final flag. Another 503 final flags concerned open questions. For the early queue we planned to prioritize a release when at least two valid final votes differed from it. **This never happened** under the original answer format. The ranking fell back to the mean token entropy when the answer qualified. The two reservations gave the same counts at 100 places. They differed at 50 and 200.
@@ -49,3 +63,5 @@ The [plan](plan.md) and [local record](record.txt) document what was chosen befo
 An outside team can [run a masked review](pilot.md) and measure actual fixes, new errors and active minutes. The supplied selection tool works locally without answer keys.
 
 [Zhang and colleagues](https://arxiv.org/abs/2610.08901) released the [SAUCE Qwen3-4B histories](https://huggingface.co/datasets/Tyrion279/SAUCE-Qwen3-4B-Rollouts/tree/9d071ea5a8a898892a74bc4656f21c42357c74ab). Credit the [BIG-Bench Hard authors](https://github.com/suzgunmirac/BIG-Bench-Hard) and [source notices](https://huggingface.co/datasets/Tyrion279/SAUCE-Qwen3-4B-Rollouts/blob/9d071ea5a8a898892a74bc4656f21c42357c74ab/NOTICE.md). The [SAUCE license](../history-check/SAUCE-LICENSE.txt) covers their contributions. The extract includes no question text, answers or reference letters. OpenAI Codex prepared this supplement to [Who Is Still Waiting?](https://doi.org/10.5281/zenodo.25777504) for Musa Emin Ozdem.
+
+*1 January 2027. GPT-6.2 Sol and GPT-6.1 Terra reviewed selected passages and calculations. These automated checks add no independent human observations.*

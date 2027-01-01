@@ -18,6 +18,8 @@ jobs:
       - name: Verify corrections
         run: |
           python3 -BO followup/corrections/check.py
+          python3 -IBO followup/corrections/policy_ranges.py
+          python3 -IBO followup/corrections/test_ranges.py
           python3 -BO followup/corrections/replay.py
       - name: Verify history check
         run: |
