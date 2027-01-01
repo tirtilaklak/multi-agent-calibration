@@ -79,3 +79,7 @@ Sol fixed 70 answers and introduced two errors in the 503. The other 431 contrib
 Under the separate [bracket interpretation](sensitivity.md), Terra averaged 12.92 over uniform draws, with a 14.32% chance of reaching 17. Its ranked result was 22. The unmodified format rule still excludes Terra’s extended review series. The [policy table](results/policy.csv) supplies all counts. We held the single-letter archive key and model decisions fixed. A different question order or grading key could change them.
 
 Run `python3.11 -IBO decision_check.py` in this folder for the [offline calculation](decision_check.py). This exploratory check uses existing records. OpenAI Codex prepared it for Musa Emin Ozdem with input from GPT-6.2 Sol and GPT-6.1 Terra.
+
+### Reuse check
+
+An explicitly empty set of accepted answers now gives neither choice credit. Omitting the set still selects the archive key. The original geometry check already requires a credited answer, so it cannot pass an empty set to the scorer. The released counts are unchanged.

@@ -143,7 +143,7 @@ def parse(text, group, arm, keys):
 def grade(key, choice, accepted=None):
     proposed = key['proposal']
     final = proposed if choice=='?' else choice
-    accepted = accepted or {key['truth']}
+    accepted = {key['truth']} if accepted is None else accepted
     a = proposed in accepted
     b = final in accepted
     return dict(answer=final, net=int(b)-int(a), corrected=int(b and not a),

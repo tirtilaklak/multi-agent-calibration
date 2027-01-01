@@ -159,6 +159,7 @@ def validation(rows):
     check([grade(key,k)['net'] for k in 'AB?']==[1,0,0] and
           grade(dict(key,proposal='A'),'B')['net']==-1 and grade(key,'A',{'A','B'})['net']==0,
           'test grades')
+    check(grade(key, 'A', set())['net'] == 0, 'empty accepted set')
     k=code(1,'review')
     for bad in ('','['+k+'] A',k+' A\n'+k+' A',k+' X',k+'  A',k+' (A)'):
         try:
