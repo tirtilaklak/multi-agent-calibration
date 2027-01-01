@@ -1,0 +1,13 @@
+key,omitted,pending,ranked_net,reserved_net,lead,uniform_mean
+archive,none,503,23,18,5,13.518887
+archive,tracking_shuffled_objects_seven_objects,412,16,14,2,10.194175
+archive,logical_deduction_seven_objects,379,21,17,4,14.511873
+archive,geometric_shapes,387,33,27,6,15.503876
+archive,hyperbaton,431,23,18,5,14.617169
+archive,salient_translation_error_detection,403,22,20,2,12.903226
+source,none,503,30,24,6,16.10338
+source,tracking_shuffled_objects_seven_objects,412,23,21,2,13.349515
+source,logical_deduction_seven_objects,379,28,23,5,17.941953
+source,geometric_shapes,387,33,27,6,15.503876
+source,hyperbaton,431,30,24,6,17.633411
+source,salient_translation_error_detection,403,29,28,1,16.129032

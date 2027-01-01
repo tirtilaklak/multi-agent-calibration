@@ -83,3 +83,26 @@ Run `python3.11 -IBO decision_check.py` in this folder for the [offline calculat
 ### Reuse check
 
 An explicitly empty set of accepted answers now gives neither choice credit. Omitting the set still selects the archive key. The geometry comparison now reads the option heading on its own line. The earlier archive extractor still checks its pinned source and scans the full prompt for parenthesized letters. A new source with such letters in the question could fail that earlier step. The original geometry check already requires a credited answer, so it cannot pass an empty set to the scorer. The released counts are unchanged.
+
+## What happens when we refill the queue?
+
+Removing a question family can leave different numbers of empty places in the two queues. We removed one family at a time and reranked the remaining cases. Both policies then used 100 checks. One selected the first 100 pending answers. The other selected the first 80 and added 20 earlier answers. We reused Sol’s saved judgments and the original ranking signals.
+
+| Family removed | All pending | Reserve 20 | Difference |
+|---|---:|---:|---:|
+| None | 23 | 18 | 5 |
+| Shuffled objects | 16 | 14 | 2 |
+| Logical deduction | 21 | 17 | 4 |
+| Geometry | 33 | 27 | 6 |
+| Adjective order | 23 | 18 | 5 |
+| Translation errors | 22 | 20 | 2 |
+
+All values count net corrections under the archive answer key. The smallest margin falls from five to two. With the original geometry credit it falls from six to one. The [comparison table](Refill.csv) also gives the expected result of a uniform sample of 100 remaining pending answers. The five reduced workloads overlap. The model saw the original packets, so this cannot tell us how it would answer freshly assembled packets.
+
+Run `python3.11 -IBO Check-refill.py` here to check the arithmetic from [48 aggregate rows](Refill-aggregates.csv). A separate [replay](refill.py) takes the four paths below after the [source steps](methods.md). It needs ten local review replies in the format used by review.py. Our individual replies stay private. New replies can give different totals. Terra’s extended review failed the original format rule and is excluded here.
+
+~~~sh
+python3.11 -IB refill.py "$work/debates.gz" "$work/shapes.json" "$work/bbh.json" "$work/answers"
+~~~
+
+*Exploratory follow-up, 1 January 2027. OpenAI Codex prepared this check for Musa Emin Ozdem after a suggestion from GPT-6.1 Terra. No new human judgments enter the comparison.*
